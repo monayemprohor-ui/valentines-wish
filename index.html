@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amr bacchaaa 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ff4d6d;
+      --rose:#ff8fab;
+      --dark:#1a1a1a;
+      --gold:#ffd166;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, #2b0a1f, #0b0410 60%), linear-gradient(135deg,#120018,#2a001f);
+      color:#fff;
+      overflow:hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bg-hearts span{
+      position:absolute;
+      width:12px;height:12px;
+      background:rgba(255,143,171,.8);
+      transform:rotate(45deg);
+      animation:float 10s linear infinite;
+      filter:drop-shadow(0 0 10px rgba(255,77,109,.6));
+    }
+    .bg-hearts span::before,.bg-hearts span::after{
+      content:'';position:absolute;width:12px;height:12px;background:inherit;border-radius:50%;
+    }
+    .bg-hearts span::before{left:-6px}
+    .bg-hearts span::after{top:-6px}
+    @keyframes float{from{transform:translateY(110vh) rotate(45deg)}to{transform:translateY(-10vh) rotate(45deg)}}
+
+    .page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease, transform .8s ease}
+    .hidden{opacity:0;pointer-events:none;transform:scale(.95)}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:24px;
+      padding:48px 40px 44px;
+      width:min(92vw,720px);
+      text-align:center;
+      box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+      animation:cardIn 1.1s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(28px,5vw,46px);
+      margin-bottom:10px;
+      letter-spacing:.5px;
+    }
+    .subtitle{opacity:.9;margin-bottom:26px}
+
+    .cta{
+      display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px;
+      min-height: 60px;
+    }
+    button{
+      border:none;border-radius:999px;padding:14px 28px;font-size:16px;cursor:pointer;
+      transition: all 0.3s ease;
+    }
+    .yes{
+      background:linear-gradient(135deg,var(--pink),var(--rose));
+      color:#fff;box-shadow:0 12px 30px rgba(255,77,109,.45);
+      animation:pulse 2s infinite;
+      z-index: 10;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+    .no{
+      background:rgba(255,255,255,.12);color:#fff;
+      z-index: 5;
+    }
+
+    .sparkle{
+      position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px
+    }
+    .sparkle i{
+      position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;
+      animation:twinkle 2.5s linear infinite
+    }
+    @keyframes twinkle{from{opacity:0;transform:translateY(20px)}50%{opacity:1}to{opacity:0;transform:translateY(-20px)}}
+
+    /* second page */
+    .wish h2{font-family:'Playfair Display',serif;font-size:clamp(26px,4.5vw,40px); color: var(--rose);}
+    .wish p{opacity:.95;max-width:520px;margin:14px auto 0; line-height: 1.6;}
+    .ring{
+      width:120px;height:120px;border-radius:50%;margin:24px auto 8px;
+      border:2px solid rgba(255,255,255,.25);position:relative;
+      animation: ringGlow 2s infinite alternate;
+    }
+    .ring::after{
+      content:'❤';position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:var(--pink)
+    }
+    @keyframes ringGlow { from { box-shadow: 0 0 10px var(--pink); } to { box-shadow: 0 0 30px var(--rose); } }
+    .glow{filter:drop-shadow(0 0 24px rgba(255,77,109,.2))}
+  </style>
+</head>
+<body>
+  <audio id="loveSong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+
+  <div class="bg-hearts" id="hearts"></div>
+
+  <section class="page" id="ask">
+    <div class="card" id="mainCard">
+      <div class="sparkle" id="sparkle"></div>
+      <h1>Amr bacchaaa 💖</h1>
+      <p class="subtitle">Will you be my Valentine?</p>
+      <div class="cta">
+        <button class="yes" id="yesBtn">Yes 💕</button>
+        <button class="no" id="noBtn">No 🙃</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page hidden" id="wish">
+    <div class="card wish glow">
+      <h2>Happy Valentine’s Day, jaaaannn 💘</h2>
+      <div class="ring"></div>
+      <p>eitaa kono special din naa amdr jonnoo knn jnoo??🙂🙂🙂<br>
+      Karon everyday is special with youu jaaann🥹🥹🥹<br>
+      Ajkk amdr 270 din hoiloo arr 95 din porr 1 yearr hbeee🥹🥹🥹<br>
+      Kotooo taratari geloo gaa somoyy taii naa??🥹🥹🥹<br>
+      Eitaaa amdr 1st valentine's dayy eksathee🥹🥹🥹<br>
+      Ebhabeii chaii every valentine e tmii amrr ee thakoo jaaannn😭😭😭</p>
+      <p style="margin-top:15px; color: var(--rose); font-weight: 600;">— Forever Yours, Stocker</p>
+      <p style="margin-top:18px;font-size:16px;line-height:1.5">I loveeeeeeeee youuuuuuuuuu jaaaaaaaaaaaaaaaaaannnnnnn 😭😭😭😭<br>And you are my forever valentine 🥹🥹🥹</p>
+    </div>
+  </section>
+
+<script>
+  // Confetti effect
+  function confettiBurst(){
+    for(let i=0;i<120;i++){
+      const c=document.createElement('div');
+      c.style.position='fixed';
+      c.style.left=Math.random()*100+'vw';
+      c.style.top='-10px';
+      c.style.width='8px';
+      c.style.height='14px';
+      c.style.background=`hsl(${Math.random()*360},90%,70%)`;
+      c.style.zIndex='100';
+      c.style.opacity=Math.random();
+      c.style.transform=`rotate(${Math.random()*360}deg)`;
+      c.style.transition='transform 3s linear, top 3s linear, opacity 3s';
+      document.body.appendChild(c);
+      requestAnimationFrame(()=>{
+        c.style.top='110vh';
+        c.style.transform+=` translateX(${Math.random()*200-100}px)`;
+        c.style.opacity=0;
+      });
+      setTimeout(()=>c.remove(),3000);
+    }
+  }
+
+  // Floating hearts background
+  const hearts = document.getElementById('hearts');
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDelay=(Math.random()*10)+'s';
+    s.style.opacity=Math.random();
+    hearts.appendChild(s);
+  }
+
+  // Sparkles inside the card
+  const sparkle=document.getElementById('sparkle');
+  for(let i=0;i<18;i++){
+    const iEl=document.createElement('i');
+    iEl.style.left=Math.random()*100+'%';
+    iEl.style.top=Math.random()*100+'%';
+    iEl.style.animationDelay=(Math.random()*2)+'s';
+    sparkle.appendChild(iEl);
+  }
+
+  // The "Runaway" No Button Logic
+  const noBtn=document.getElementById('noBtn');
+  const mainCard=document.getElementById('mainCard');
+
+  const moveNo = () => {
+    const cardRect = mainCard.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    // Calculate max bounds so button stays inside the card
+    const maxX = cardRect.width - btnRect.width - 20;
+    const maxY = cardRect.height - btnRect.height - 20;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  };
+
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveNo();
+  });
+
+  // Yes Button Action
+  document.getElementById('yesBtn').onclick=()=>{
+    // Play music (Note: browsers require a click to play audio)
+    const audio = document.getElementById('loveSong');
+    audio.play().catch(e => console.log("Audio play deferred"));
+    
+    confettiBurst();
+    document.getElementById('ask').classList.add('hidden');
+    document.getElementById('wish').classList.remove('hidden');
+  };
+</script>
+</body>
+</html>
